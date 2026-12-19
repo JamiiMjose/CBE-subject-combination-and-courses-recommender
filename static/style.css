@@ -1,0 +1,179 @@
+:root {
+  --green: #166534;
+  --green-light: #dcfce7;
+  --ink: #17211b;
+  --muted: #526159;
+  --line: #d8e2dc;
+  --surface: #ffffff;
+  --background: #f4f7f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.hero {
+  padding: 3rem 1.25rem;
+  color: white;
+  background: linear-gradient(135deg, #14532d, #166534);
+}
+
+.hero > div,
+main {
+  max-width: 1120px;
+  margin: auto;
+}
+
+.hero h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+main {
+  padding: 2rem 1.25rem 4rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tab {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.tab.active {
+  color: white;
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.tab-panel {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(23, 33, 27, 0.06);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 760px;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #bccbc1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  width: auto;
+  color: white;
+  border: 0;
+  background: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.result {
+  margin-top: 2rem;
+}
+
+.summary,
+.course-card {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdfb;
+}
+
+.summary {
+  border-left: 5px solid var(--green);
+}
+
+.course-card h3 {
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  color: #14532d;
+  background: var(--green-light);
+  font-size: 0.85rem;
+}
+
+.result ul {
+  padding-left: 1.25rem;
+}
+
+.note,
+.disclaimer {
+  color: var(--muted);
+}
+
+.disclaimer {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #e8eee9;
+}
+
+.error {
+  color: #991b1b;
+}
+
+@media (max-width: 620px) {
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tab {
+    width: 100%;
+  }
+}

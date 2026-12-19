@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamii - CBE Course Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Kenya CBE career planning</p>
+      <h1>Jamii Course Planner</h1>
+      <p>Explore a course or enter your KJSEA grades to discover a comfortable course and subject-combination pathway.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Planner options">
+      <button class="tab active" data-tab="course-tab" role="tab" aria-selected="true">Choose a course</button>
+      <button class="tab" data-tab="kjsea-tab" role="tab" aria-selected="false">Enter KJSEA grades</button>
+    </div>
+
+    <section id="course-tab" class="tab-panel active" role="tabpanel">
+      <h2>Explore a course</h2>
+      <form id="course-form">
+        <label for="course-select">Course</label>
+        <select id="course-select" required>
+          {% for course in courses %}
+          <option value="{{ course }}">{{ course }}</option>
+          {% endfor %}
+        </select>
+        <label for="course-constituency">Constituency (optional)</label>
+        <input id="course-constituency" type="text" placeholder="For example Westlands">
+        <button type="submit">View pathway</button>
+      </form>
+      <div id="course-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="kjsea-tab" class="tab-panel" role="tabpanel" hidden>
+      <h2>KJSEA grade entry</h2>
+      <p class="note">Enter all nine grades. The maximum total is 72 points.</p>
+      <form id="kjsea-form">
+        <div class="grades-grid">
+          {% for subject in kjsea_subjects %}
+          <label for="grade-{{ loop.index }}">{{ subject }}
+            <select id="grade-{{ loop.index }}" name="{{ subject }}" required>
+              <option value="">Select grade</option>
+              {% for grade, points in kjsea_grades %}
+              <option value="{{ grade }}">{{ grade }} — {{ points }} point{% if points != 1 %}s{% endif %}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% endfor %}
+        </div>
+        <label for="intended-course">Intended course (optional)</label>
+        <select id="intended-course">
+          <option value="">Show all suitable courses</option>
+          {% for course in courses %}
+          <option value="{{ course }}">{{ course }}</option>
+          {% endfor %}
+        </select>
+        <label for="kjsea-constituency">Constituency (optional)</label>
+        <input id="kjsea-constituency" type="text" placeholder="For example Westlands">
+        <button type="submit">Get recommendations</button>
+      </form>
+      <div id="kjsea-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <aside class="disclaimer">
+      <strong>Planning information:</strong> C1-C4 category boundaries are 60-72,
+      45-59, 30-44 and below 30. School and university lists are indicative.
+      Confirm current official requirements with KNEC, the Ministry of Education,
+      schools and universities.
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
